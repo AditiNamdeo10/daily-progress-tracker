@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daymark — Everyday Progress Tracker</title>
+  <meta name="description" content="Track your everyday progress, tasks, adjustable focus sessions, and reflections with a live calendar sidebar and visual insights." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile backdrop for calendar drawer -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Calendar Sidebar -->
+    <aside id="calendar-sidebar" class="sidebar" aria-label="Calendar and streak sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">D</div>
+          <div>
+            <h1 class="brand-title">Daymark</h1>
+            <p class="brand-subtitle">Everyday Progress</p>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close calendar sidebar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Month Calendar Widget -->
+      <section class="calendar-card" aria-label="Monthly progress calendar">
+        <div class="calendar-nav">
+          <button id="cal-prev-month" class="icon-btn" type="button" aria-label="Previous month"></button>
+          <div class="calendar-month-wrap">
+            <h2 id="cal-month-label" class="calendar-month-label"></h2>
+            <button id="cal-today-btn" class="pill-btn" type="button">Today</button>
+          </div>
+          <button id="cal-next-month" class="icon-btn" type="button" aria-label="Next month"></button>
+        </div>
+
+        <div id="cal-weekdays" class="calendar-weekdays" aria-hidden="true"></div>
+        <div id="cal-grid" class="calendar-grid" role="grid" aria-labelledby="cal-month-label"></div>
+
+        <div class="calendar-legend" aria-label="Calendar progress legend">
+          <span class="legend-item"><i class="legend-swatch level-0"></i>0%</span>
+          <span class="legend-item"><i class="legend-swatch level-1"></i>1-49%</span>
+          <span class="legend-item"><i class="legend-swatch level-2"></i>50-99%</span>
+          <span class="legend-item"><i class="legend-swatch level-3"></i>100%</span>
+          <span class="legend-item"><i class="legend-dot-sample"></i>Note</span>
+        </div>
+      </section>
+
+      <!-- Streak & Month Summary -->
+      <section class="sidebar-stats" aria-label="Streak and monthly metrics">
+        <div class="stat-tile">
+          <span class="stat-label">Current Streak</span>
+          <strong id="sidebar-current-streak" class="stat-value">0d</strong>
+          <span id="sidebar-streak-hint" class="stat-sub">50%+ daily goal</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Best Streak</span>
+          <strong id="sidebar-best-streak" class="stat-value">0d</strong>
+          <span class="stat-sub">All-time record</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Month Avg</span>
+          <strong id="sidebar-month-avg" class="stat-value">0%</strong>
+          <span id="sidebar-month-perfect" class="stat-sub">0 perfect days</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">Month Focus</span>
+          <strong id="sidebar-month-focus" class="stat-value">0m</strong>
+          <span class="stat-sub">Deep work logged</span>
+        </div>
+      </section>
+
+      <div class="sidebar-footer">
+        <button id="open-data-modal-btn" class="sidebar-action-btn" type="button"></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle-btn" class="icon-btn" type="button" aria-label="Toggle calendar sidebar" title="Toggle calendar sidebar"></button>
+          <nav class="view-tabs" aria-label="Workspace views">
+            <button id="tab-daily" class="view-tab active" type="button" data-view="daily">Daily Log</button>
+            <button id="tab-insights" class="view-tab" type="button" data-view="insights">Insights &amp; Heatmap</button>
+          </nav>
+        </div>
+
+        <div class="topbar-center" aria-label="Selected day navigation">
+          <button id="day-prev-btn" class="icon-btn" type="button" aria-label="Previous day" title="Previous day ([)"></button>
+          <div class="date-heading-group">
+            <span id="selected-date-badge" class="date-relative-badge" hidden></span>
+            <span id="selected-date-text" class="selected-date-text"></span>
+          </div>
+          <button id="day-next-btn" class="icon-btn" type="button" aria-label="Next day" title="Next day (])"></button>
+        </div>
+
+        <div class="topbar-right">
+          <div id="palette-picker" class="palette-picker" role="group" aria-label="Color theme palette"></div>
+          <button id="shortcuts-btn" class="icon-btn" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main id="main-workspace" class="workspace">
+        <!-- Rendered dynamically by src/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Data & Settings Modal -->
+  <div id="data-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="data-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="data-modal-title">Backup &amp; Workspace Data</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="data-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="data-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcuts-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="shortcuts-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title">Keyboard Shortcuts</h2>
+        <button class="icon-btn modal-close" type="button" data-close-modal="shortcuts-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <ul class="shortcuts-list">
+          <li><kbd>[</kbd><span>Previous day</span></li>
+          <li><kbd>]</kbd><span>Next day</span></li>
+          <li><kbd>T</kbd><span>Jump to Today</span></li>
+          <li><kbd>N</kbd><span>Focus new task input</span></li>
+          <li><kbd>1</kbd> / <kbd>2</kbd><span>Switch between Daily Log and Insights</span></li>
+          <li><kbd>Esc</kbd><span>Close open dialog</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

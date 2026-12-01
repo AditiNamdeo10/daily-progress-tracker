@@ -4,13 +4,13 @@ const STORAGE_KEY = 'daymark.progress.v2';
 const LEGACY_KEY = 'daymark.progress.v1';
 
 export const PALETTES = [
-  { id: 'blush-pink', label: 'Blush Pink', swatch: '#ec4899' },
-  { id: 'pastel-lavender', label: 'Pastel Lavender', swatch: '#a78bfa' },
-  { id: 'pastel-mint', label: 'Pastel Mint', swatch: '#6ee7b7' },
-  { id: 'pastel-peach', label: 'Pastel Peach', swatch: '#fdba74' },
-  { id: 'coral-teal', label: 'Coral & Teal', swatch: '#ea580c' },
-  { id: 'plum-gold', label: 'Plum & Gold', swatch: '#9333ea' },
-  { id: 'cobalt-mint', label: 'Cobalt & Mint', swatch: '#0284c7' },
+  { id: 'blush-pink', label: 'Soft Pink', swatch: '#c27893' },
+  { id: 'pastel-lavender', label: 'Soft Lavender', swatch: '#7f74b3' },
+  { id: 'pastel-mint', label: 'Soft Sage Mint', swatch: '#5d917c' },
+  { id: 'pastel-peach', label: 'Soft Peach', swatch: '#c47d62' },
+  { id: 'coral-teal', label: 'Warm Slate', swatch: '#b56b4d' },
+  { id: 'plum-gold', label: 'Muted Plum', swatch: '#7f659c' },
+  { id: 'cobalt-mint', label: 'Slate Blue', swatch: '#4c7399' },
 ];
 
 export const MOOD_OPTIONS = [

@@ -2,6 +2,10 @@
 
 A lightweight, zero-dependency web application for tracking daily tasks, deep focus sessions, mood, and reflections alongside an interactive calendar sidebar and visual analytics.
 
+## Live Demo
+
+**[Open Daymark Live](https://aditinamdeo10.github.io/daily-progress-tracker/)**
+
 ## Features
 
 - **Calendar Sidebar**
@@ -72,8 +76,10 @@ Because `index.html` loads `./styles.css` and `./src/app.js` using relative path
 1. Push this repository to GitHub.
 2. Open **Settings → Pages** in your GitHub repository.
 3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save.
-4. Access your live tracker at `https://<your-username>.github.io/<your-repo>/`.
+4. Access your live tracker at https://aditinamdeo10.github.io/daily-progress-tracker/.
 
 ## Data & Privacy
 
 All tasks, reflections, focus logs, and theme preferences stay locally in your browser's `localStorage`. Use **Backup & Data** in the sidebar to export or restore a `.json` backup at any time.
+
+
